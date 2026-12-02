@@ -24,6 +24,7 @@ namespace Final_Project_Clout_House_Simulator
             Label l = (Label)form.Controls.Find($"labelParticipant{p.ID}", true)[0];
             l.Text = p.Name;
 
+            //if we're at max capacity (12), return true!
             if (_participants.Count == 12)
                 return true;
             else

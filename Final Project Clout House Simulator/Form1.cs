@@ -47,18 +47,29 @@ namespace Final_Project_Clout_House_Simulator
             pictureBoxVote11.Image = imageListPfps.Images[0];
             pictureBoxVote12.Image = imageListPfps.Images[0];
 
+            //Sets Placeholder text to Name...
             textBoxRegisterParticipantName.PlaceholderText = "Name...";
+
+            //disabled the Next Event and Next Vote Buttons by Default
+            buttonNextEvent.Enabled = false;
+            buttonNextVote.Enabled = false;
         }
 
         private void buttonRegister_Click(object sender, EventArgs e)
         {
+            //gets the text in the get name box
             var text = textBoxRegisterParticipantName.Text;
-            
-            //If textbox, add input to next contestant in order on the screen. If adds the 12 contestant, disable the add contestant button.
+
+            //If textbox has text, add input to next contestant in order on the screen. If adds the 12 contestant, disable the add contestant button.
             if (!string.IsNullOrEmpty(text))
                 if (CloutHouse.RegisterParticipant(textBoxRegisterParticipantName.Text, this))
+                {
+                    //disables the register button and enables the nextevent button
                     buttonRegister.Enabled = false;
+                    buttonNextEvent.Enabled = true;
+                }
 
+            //make the textbox empty
             textBoxRegisterParticipantName.Text = "";
         }
     }

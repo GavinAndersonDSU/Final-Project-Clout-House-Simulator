@@ -198,7 +198,7 @@
             // labelMemoryWall
             // 
             labelMemoryWall.AutoSize = true;
-            labelMemoryWall.Location = new Point(592, 10);
+            labelMemoryWall.Location = new Point(609, 9);
             labelMemoryWall.Name = "labelMemoryWall";
             labelMemoryWall.Size = new Size(78, 15);
             labelMemoryWall.TabIndex = 7;
@@ -234,6 +234,7 @@
             // labelParticipant1
             // 
             labelParticipant1.AutoSize = true;
+            labelParticipant1.ImageAlign = ContentAlignment.TopLeft;
             labelParticipant1.Location = new Point(569, 70);
             labelParticipant1.Name = "labelParticipant1";
             labelParticipant1.Size = new Size(24, 15);
