@@ -11,6 +11,11 @@ namespace Final_Project_Clout_House_Simulator
         public double Value;
 
         //constructor
+        public Relationship(int relationshipWith, double value)
+        {
+            this.RelationshipWith = relationshipWith;
+            this.Value = value;
+        }
 
         //methods
     }

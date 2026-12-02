@@ -22,5 +22,10 @@ namespace Final_Project_Clout_House_Simulator
         }
 
         //methods
+        public void AddRelationship(int relationshipWith, double value)
+        {
+            var r = new Relationship(relationshipWith, value);
+            _relationships.Add(r);
+        }
     }
 }
