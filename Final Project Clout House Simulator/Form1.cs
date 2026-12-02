@@ -1,7 +1,11 @@
+using System.Xml.Linq;
+
 namespace Final_Project_Clout_House_Simulator
 {
     public partial class FormCloutHouseSim : Form
     {
+        private House CloutHouse = new House();
+
         public FormCloutHouseSim()
         {
             InitializeComponent();
@@ -42,6 +46,20 @@ namespace Final_Project_Clout_House_Simulator
             pictureBoxVote10.Image = imageListPfps.Images[0];
             pictureBoxVote11.Image = imageListPfps.Images[0];
             pictureBoxVote12.Image = imageListPfps.Images[0];
+
+            textBoxRegisterParticipantName.PlaceholderText = "Name...";
+        }
+
+        private void buttonRegister_Click(object sender, EventArgs e)
+        {
+            var text = textBoxRegisterParticipantName.Text;
+            
+            //If textbox, add input to next contestant in order on the screen. If adds the 12 contestant, disable the add contestant button.
+            if (!string.IsNullOrEmpty(text))
+                if (CloutHouse.RegisterParticipant(textBoxRegisterParticipantName.Text, this))
+                    buttonRegister.Enabled = false;
+
+            textBoxRegisterParticipantName.Text = "";
         }
     }
 }

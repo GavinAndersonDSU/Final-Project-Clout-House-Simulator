@@ -14,6 +14,20 @@ namespace Final_Project_Clout_House_Simulator
 
         //constructor
 
-        //methods
+        //methods (also sends in the form as a parameter not have to inherent from it)
+        public bool RegisterParticipant(string name, FormCloutHouseSim form)
+        {
+            var p = new Participant(_participants.Count + 1, name);
+            _participants.Add(p);
+
+            //New Material not covered in class, just finds the specific labelParticipant box depending on the ID of the participant to change it's name.
+            Label l = (Label)form.Controls.Find($"labelParticipant{p.ID}", true)[0];
+            l.Text = p.Name;
+
+            if (_participants.Count == 12)
+                return true;
+            else
+                return false;
+        }
     }
 }

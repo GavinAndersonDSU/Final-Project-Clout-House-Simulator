@@ -78,6 +78,10 @@
             pictureBoxVote12 = new PictureBox();
             buttonNextEvent = new Button();
             buttonNextVote = new Button();
+            textBoxRegisterParticipantName = new TextBox();
+            buttonRegister = new Button();
+            labelAddParticipant = new Label();
+            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             ((System.ComponentModel.ISupportInitialize)pictureBoxEventOG).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxEventInt1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxEventInt2).BeginInit();
@@ -212,7 +216,7 @@
             // pictureBoxParticipant2
             // 
             pictureBoxParticipant2.BorderStyle = BorderStyle.FixedSingle;
-            pictureBoxParticipant2.Location = new Point(615, 27);
+            pictureBoxParticipant2.Location = new Point(630, 27);
             pictureBoxParticipant2.Name = "pictureBoxParticipant2";
             pictureBoxParticipant2.Size = new Size(40, 40);
             pictureBoxParticipant2.TabIndex = 9;
@@ -221,7 +225,7 @@
             // pictureBoxParticipant3
             // 
             pictureBoxParticipant3.BorderStyle = BorderStyle.FixedSingle;
-            pictureBoxParticipant3.Location = new Point(661, 27);
+            pictureBoxParticipant3.Location = new Point(691, 27);
             pictureBoxParticipant3.Name = "pictureBoxParticipant3";
             pictureBoxParticipant3.Size = new Size(40, 40);
             pictureBoxParticipant3.TabIndex = 10;
@@ -239,7 +243,7 @@
             // labelParticipant2
             // 
             labelParticipant2.AutoSize = true;
-            labelParticipant2.Location = new Point(615, 70);
+            labelParticipant2.Location = new Point(630, 70);
             labelParticipant2.Name = "labelParticipant2";
             labelParticipant2.Size = new Size(24, 15);
             labelParticipant2.TabIndex = 17;
@@ -248,7 +252,7 @@
             // labelParticipant3
             // 
             labelParticipant3.AutoSize = true;
-            labelParticipant3.Location = new Point(661, 70);
+            labelParticipant3.Location = new Point(691, 70);
             labelParticipant3.Name = "labelParticipant3";
             labelParticipant3.Size = new Size(24, 15);
             labelParticipant3.TabIndex = 18;
@@ -257,7 +261,7 @@
             // labelParticipant6
             // 
             labelParticipant6.AutoSize = true;
-            labelParticipant6.Location = new Point(661, 131);
+            labelParticipant6.Location = new Point(691, 131);
             labelParticipant6.Name = "labelParticipant6";
             labelParticipant6.Size = new Size(24, 15);
             labelParticipant6.TabIndex = 26;
@@ -266,7 +270,7 @@
             // labelParticipant5
             // 
             labelParticipant5.AutoSize = true;
-            labelParticipant5.Location = new Point(615, 131);
+            labelParticipant5.Location = new Point(630, 131);
             labelParticipant5.Name = "labelParticipant5";
             labelParticipant5.Size = new Size(24, 15);
             labelParticipant5.TabIndex = 25;
@@ -284,7 +288,7 @@
             // pictureBoxParticipant6
             // 
             pictureBoxParticipant6.BorderStyle = BorderStyle.FixedSingle;
-            pictureBoxParticipant6.Location = new Point(661, 88);
+            pictureBoxParticipant6.Location = new Point(691, 88);
             pictureBoxParticipant6.Name = "pictureBoxParticipant6";
             pictureBoxParticipant6.Size = new Size(40, 40);
             pictureBoxParticipant6.TabIndex = 22;
@@ -293,7 +297,7 @@
             // pictureBoxParticipant5
             // 
             pictureBoxParticipant5.BorderStyle = BorderStyle.FixedSingle;
-            pictureBoxParticipant5.Location = new Point(615, 88);
+            pictureBoxParticipant5.Location = new Point(630, 88);
             pictureBoxParticipant5.Name = "pictureBoxParticipant5";
             pictureBoxParticipant5.Size = new Size(40, 40);
             pictureBoxParticipant5.TabIndex = 21;
@@ -311,7 +315,7 @@
             // labelParticipant9
             // 
             labelParticipant9.AutoSize = true;
-            labelParticipant9.Location = new Point(661, 192);
+            labelParticipant9.Location = new Point(691, 192);
             labelParticipant9.Name = "labelParticipant9";
             labelParticipant9.Size = new Size(24, 15);
             labelParticipant9.TabIndex = 34;
@@ -320,7 +324,7 @@
             // labelParticipant8
             // 
             labelParticipant8.AutoSize = true;
-            labelParticipant8.Location = new Point(615, 192);
+            labelParticipant8.Location = new Point(630, 192);
             labelParticipant8.Name = "labelParticipant8";
             labelParticipant8.Size = new Size(24, 15);
             labelParticipant8.TabIndex = 33;
@@ -338,7 +342,7 @@
             // pictureBoxParticipant9
             // 
             pictureBoxParticipant9.BorderStyle = BorderStyle.FixedSingle;
-            pictureBoxParticipant9.Location = new Point(661, 149);
+            pictureBoxParticipant9.Location = new Point(691, 149);
             pictureBoxParticipant9.Name = "pictureBoxParticipant9";
             pictureBoxParticipant9.Size = new Size(40, 40);
             pictureBoxParticipant9.TabIndex = 30;
@@ -347,7 +351,7 @@
             // pictureBoxParticipant8
             // 
             pictureBoxParticipant8.BorderStyle = BorderStyle.FixedSingle;
-            pictureBoxParticipant8.Location = new Point(615, 149);
+            pictureBoxParticipant8.Location = new Point(630, 149);
             pictureBoxParticipant8.Name = "pictureBoxParticipant8";
             pictureBoxParticipant8.Size = new Size(40, 40);
             pictureBoxParticipant8.TabIndex = 29;
@@ -365,7 +369,7 @@
             // labelParticipant12
             // 
             labelParticipant12.AutoSize = true;
-            labelParticipant12.Location = new Point(661, 253);
+            labelParticipant12.Location = new Point(691, 253);
             labelParticipant12.Name = "labelParticipant12";
             labelParticipant12.Size = new Size(24, 15);
             labelParticipant12.TabIndex = 40;
@@ -374,7 +378,7 @@
             // labelParticipant11
             // 
             labelParticipant11.AutoSize = true;
-            labelParticipant11.Location = new Point(615, 253);
+            labelParticipant11.Location = new Point(630, 253);
             labelParticipant11.Name = "labelParticipant11";
             labelParticipant11.Size = new Size(24, 15);
             labelParticipant11.TabIndex = 39;
@@ -392,7 +396,7 @@
             // pictureBoxParticipant12
             // 
             pictureBoxParticipant12.BorderStyle = BorderStyle.FixedSingle;
-            pictureBoxParticipant12.Location = new Point(661, 210);
+            pictureBoxParticipant12.Location = new Point(691, 210);
             pictureBoxParticipant12.Name = "pictureBoxParticipant12";
             pictureBoxParticipant12.Size = new Size(40, 40);
             pictureBoxParticipant12.TabIndex = 37;
@@ -401,7 +405,7 @@
             // pictureBoxParticipant11
             // 
             pictureBoxParticipant11.BorderStyle = BorderStyle.FixedSingle;
-            pictureBoxParticipant11.Location = new Point(615, 210);
+            pictureBoxParticipant11.Location = new Point(630, 210);
             pictureBoxParticipant11.Name = "pictureBoxParticipant11";
             pictureBoxParticipant11.Size = new Size(40, 40);
             pictureBoxParticipant11.TabIndex = 36;
@@ -551,11 +555,41 @@
             buttonNextVote.Text = "Next Vote";
             buttonNextVote.UseVisualStyleBackColor = true;
             // 
+            // textBoxRegisterParticipantName
+            // 
+            textBoxRegisterParticipantName.Location = new Point(19, 143);
+            textBoxRegisterParticipantName.MaxLength = 8;
+            textBoxRegisterParticipantName.Name = "textBoxRegisterParticipantName";
+            textBoxRegisterParticipantName.Size = new Size(136, 23);
+            textBoxRegisterParticipantName.TabIndex = 56;
+            // 
+            // buttonRegister
+            // 
+            buttonRegister.Location = new Point(161, 142);
+            buttonRegister.Name = "buttonRegister";
+            buttonRegister.Size = new Size(75, 23);
+            buttonRegister.TabIndex = 57;
+            buttonRegister.Text = "Submit";
+            buttonRegister.UseVisualStyleBackColor = true;
+            buttonRegister.Click += buttonRegister_Click;
+            // 
+            // labelAddParticipant
+            // 
+            labelAddParticipant.AutoSize = true;
+            labelAddParticipant.Location = new Point(21, 123);
+            labelAddParticipant.Name = "labelAddParticipant";
+            labelAddParticipant.Size = new Size(98, 15);
+            labelAddParticipant.TabIndex = 58;
+            labelAddParticipant.Text = "Add Participant...";
+            // 
             // FormCloutHouseSim
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(labelAddParticipant);
+            Controls.Add(buttonRegister);
+            Controls.Add(textBoxRegisterParticipantName);
             Controls.Add(buttonNextVote);
             Controls.Add(buttonNextEvent);
             Controls.Add(pictureBoxVote12);
@@ -689,5 +723,9 @@
         private PictureBox pictureBoxVote12;
         private Button buttonNextEvent;
         private Button buttonNextVote;
+        private TextBox textBoxRegisterParticipantName;
+        private Button buttonRegister;
+        private Label labelAddParticipant;
+        private System.ComponentModel.BackgroundWorker backgroundWorker1;
     }
 }

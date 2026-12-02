@@ -7,7 +7,7 @@ namespace Final_Project_Clout_House_Simulator
     public class Participant
     {
         //attributes
-        private int _partID;
+        public int ID { get; private set; }
         public string Name { get; set; }
         public double SocialAbility;
         public double StrategicAbility;
@@ -15,6 +15,11 @@ namespace Final_Project_Clout_House_Simulator
         private List<Relationship> _relationships = new List<Relationship>();
 
         //constructor
+        public Participant(int id, string name)
+        {
+            this.ID = id;
+            this.Name = name;
+        }
 
         //methods
     }
