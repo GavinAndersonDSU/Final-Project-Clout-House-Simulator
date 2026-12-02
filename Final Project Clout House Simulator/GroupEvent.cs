@@ -41,5 +41,51 @@ namespace Final_Project_Clout_House_Simulator
         }
 
         //methods
+        public void UpdateStats(FormCloutHouseSim form)
+        {
+            //challenge
+            if (TraitAffected == 0)
+            {
+                foreach(Participant p in _participants)
+                {
+                    p.ChallengeAbility += Value;
+                }
+            }
+            //strategic
+            if (TraitAffected == 1)
+            {
+                foreach (Participant p in _participants)
+                {
+                    p.StrategicAbility += Value;
+                }
+            }
+            //social
+            if (TraitAffected == 2)
+            {
+                foreach (Participant p in _participants)
+                {
+                    p.SocialAbility += Value;
+                }
+            }
+            //Relationship
+            if (TraitAffected == 3)
+            {
+                for(int i = 0; i < _participants.Count; i++)
+                {
+                    for(int j = 0; j < _participants.Count; j++)
+                    {
+                        if(i != j)
+                            _participants[i].AddRelationship(_participants[j].ID, Value);
+                    }
+                }
+            }
+
+            if (_participants.Count == 3)
+                form.UpdateEventDescription($"{_participants[0]}, {_participants[1]} and {_participants[2]} have {Interaction} in {Room}");
+            if (_participants.Count == 3)
+                form.UpdateEventDescription($"{_participants[0]}, {_participants[1]}, {_participants[2]} and {_participants[3]} have {Interaction} in {Room}");
+            if (_participants.Count == 3)
+                form.UpdateEventDescription($"{_participants[0]}, {_participants[1]}, {_participants[2]}, {_participants[3]} and {_participants[4]} have {Interaction} in {Room}");
+        }
     }
 }
