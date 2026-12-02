@@ -93,5 +93,10 @@ namespace Final_Project_Clout_House_Simulator
                 }
             }
         }
+        //updates event description
+        public void UpdateEventDescription(string description)
+        {
+            labelEventDescription.Text = description;
+        }
     }
 }

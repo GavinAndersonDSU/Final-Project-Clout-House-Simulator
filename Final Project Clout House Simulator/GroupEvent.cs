@@ -13,7 +13,7 @@ namespace Final_Project_Clout_House_Simulator
 
         //constructor
         //3 member group
-        public GroupEvent(Participant a, Participant b, Participant c, string interaction, string room, int traitAffected, bool isPositive) : base(room, traitAffected, isPositive)
+        public GroupEvent(Participant a, Participant b, Participant c, string interaction, string room, int traitAffected, bool isPositive, int value) : base(room, traitAffected, isPositive, value)
         {
             _participants.Add(a);
             _participants.Add(b);
@@ -21,7 +21,7 @@ namespace Final_Project_Clout_House_Simulator
             this.Interaction = interaction;
         }
         //4 member group
-        public GroupEvent(Participant a, Participant b, Participant c, Participant d, string interaction, string room, int traitAffected, bool isPositive) : base(room, traitAffected, isPositive)
+        public GroupEvent(Participant a, Participant b, Participant c, Participant d, string interaction, string room, int traitAffected, bool isPositive, int value) : base(room, traitAffected, isPositive, value)
         {
             _participants.Add(a);
             _participants.Add(b);
@@ -30,7 +30,7 @@ namespace Final_Project_Clout_House_Simulator
             this.Interaction = interaction;
         }
         //5 member ground
-        public GroupEvent(Participant a, Participant b, Participant c, Participant d, Participant e, string interaction, string room, int traitAffected, bool isPositive) : base(room, traitAffected, isPositive)
+        public GroupEvent(Participant a, Participant b, Participant c, Participant d, Participant e, string interaction, string room, int traitAffected, bool isPositive, int value) : base(room, traitAffected, isPositive, value)
         {
             _participants.Add(a);
             _participants.Add(b);

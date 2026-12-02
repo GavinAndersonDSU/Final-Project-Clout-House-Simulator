@@ -541,7 +541,7 @@
             // 
             // buttonNextEvent
             // 
-            buttonNextEvent.Location = new Point(161, 70);
+            buttonNextEvent.Location = new Point(13, 88);
             buttonNextEvent.Name = "buttonNextEvent";
             buttonNextEvent.Size = new Size(75, 23);
             buttonNextEvent.TabIndex = 54;
@@ -559,7 +559,7 @@
             // 
             // textBoxRegisterParticipantName
             // 
-            textBoxRegisterParticipantName.Location = new Point(19, 143);
+            textBoxRegisterParticipantName.Location = new Point(13, 166);
             textBoxRegisterParticipantName.MaxLength = 8;
             textBoxRegisterParticipantName.Name = "textBoxRegisterParticipantName";
             textBoxRegisterParticipantName.Size = new Size(136, 23);
@@ -567,7 +567,7 @@
             // 
             // buttonRegister
             // 
-            buttonRegister.Location = new Point(161, 142);
+            buttonRegister.Location = new Point(155, 165);
             buttonRegister.Name = "buttonRegister";
             buttonRegister.Size = new Size(75, 23);
             buttonRegister.TabIndex = 57;
@@ -578,7 +578,7 @@
             // labelAddParticipant
             // 
             labelAddParticipant.AutoSize = true;
-            labelAddParticipant.Location = new Point(21, 123);
+            labelAddParticipant.Location = new Point(15, 146);
             labelAddParticipant.Name = "labelAddParticipant";
             labelAddParticipant.Size = new Size(98, 15);
             labelAddParticipant.TabIndex = 58;
@@ -586,7 +586,7 @@
             // 
             // buttonFinish
             // 
-            buttonFinish.Location = new Point(161, 166);
+            buttonFinish.Location = new Point(155, 189);
             buttonFinish.Name = "buttonFinish";
             buttonFinish.Size = new Size(75, 23);
             buttonFinish.TabIndex = 59;
