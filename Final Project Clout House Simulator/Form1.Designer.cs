@@ -82,6 +82,7 @@
             buttonRegister = new Button();
             labelAddParticipant = new Label();
             backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
+            buttonFinish = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBoxEventOG).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxEventInt1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxEventInt2).BeginInit();
@@ -583,11 +584,22 @@
             labelAddParticipant.TabIndex = 58;
             labelAddParticipant.Text = "Add Participant...";
             // 
+            // buttonFinish
+            // 
+            buttonFinish.Location = new Point(161, 166);
+            buttonFinish.Name = "buttonFinish";
+            buttonFinish.Size = new Size(75, 23);
+            buttonFinish.TabIndex = 59;
+            buttonFinish.Text = "Finish Setup";
+            buttonFinish.UseVisualStyleBackColor = true;
+            buttonFinish.Click += buttonFinish_Click;
+            // 
             // FormCloutHouseSim
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(buttonFinish);
             Controls.Add(labelAddParticipant);
             Controls.Add(buttonRegister);
             Controls.Add(textBoxRegisterParticipantName);
@@ -728,5 +740,6 @@
         private Button buttonRegister;
         private Label labelAddParticipant;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
+        private Button buttonFinish;
     }
 }

@@ -30,5 +30,9 @@ namespace Final_Project_Clout_House_Simulator
             else
                 return false;
         }
+        public int CountParticipants()
+        {
+            return _participants.Count;
+        }
     }
 }

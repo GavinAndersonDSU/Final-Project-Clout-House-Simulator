@@ -66,11 +66,32 @@ namespace Final_Project_Clout_House_Simulator
                 {
                     //disables the register button and enables the nextevent button
                     buttonRegister.Enabled = false;
+                    buttonFinish.Enabled = false;
                     buttonNextEvent.Enabled = true;
                 }
 
             //make the textbox empty
             textBoxRegisterParticipantName.Text = "";
+        }
+
+        private void buttonFinish_Click(object sender, EventArgs e)
+        {
+            //gets count of participants in house
+            int NumOfParticipants = CloutHouse.CountParticipants();
+            if (NumOfParticipants >= 3)
+            {
+                //updates buttons
+                buttonRegister.Enabled = false;
+                buttonFinish.Enabled = false;
+                buttonNextEvent.Enabled = true;
+
+                //sets all non-player icons to the default
+                for(int i = 0; i < 12-NumOfParticipants; i++)
+                {
+                    PictureBox pb = (PictureBox)this.Controls.Find($"pictureBoxParticipant{12-i}", true)[0];
+                    pb.Image = imageListPfps.Images[0];
+                }
+            }
         }
     }
 }
