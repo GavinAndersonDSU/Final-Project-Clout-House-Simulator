@@ -11,13 +11,16 @@ namespace Final_Project_Clout_House_Simulator
         public string Room;
         public int TraitAffected;
         public int Value;
+        //0 = solo, 1 = duo, 2 = group
+        public int Trait;
 
-        public EventCollection(string interaction, string room, int traitAffected, int value)
+        public EventCollection(int trait, string interaction, string room, int traitAffected, int value)
         {
-            Interaction = interaction;
-            Room = room;
-            TraitAffected = traitAffected;
-            Value = value;
+            this.Trait = trait;
+            this.Interaction = interaction;
+            this.Room = room;
+            this.TraitAffected = traitAffected;
+            this.Value = value;
         }
     }
 }

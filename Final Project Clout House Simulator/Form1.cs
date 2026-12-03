@@ -68,6 +68,9 @@ namespace Final_Project_Clout_House_Simulator
                     buttonRegister.Enabled = false;
                     buttonFinish.Enabled = false;
                     buttonNextEvent.Enabled = true;
+                    //starts day 1
+                    CloutHouse.GetNewSchedule();
+                    CloutHouse.NextEvent(this);
                 }
 
             //make the textbox empty
@@ -84,11 +87,14 @@ namespace Final_Project_Clout_House_Simulator
                 buttonRegister.Enabled = false;
                 buttonFinish.Enabled = false;
                 buttonNextEvent.Enabled = true;
+                //starts day 1
+                CloutHouse.GetNewSchedule();
+                CloutHouse.NextEvent(this);
 
                 //sets all non-player icons to the default
-                for(int i = 0; i < 12-NumOfParticipants; i++)
+                for (int i = 0; i < 12 - NumOfParticipants; i++)
                 {
-                    PictureBox pb = (PictureBox)this.Controls.Find($"pictureBoxParticipant{12-i}", true)[0];
+                    PictureBox pb = (PictureBox)this.Controls.Find($"pictureBoxParticipant{12 - i}", true)[0];
                     pb.Image = imageListPfps.Images[0];
                 }
             }
@@ -97,6 +103,23 @@ namespace Final_Project_Clout_House_Simulator
         public void UpdateEventDescription(string description)
         {
             labelEventDescription.Text = description;
+        }
+        //updates picture on events (0 means empty)
+        public void UpdateEventPictures(int participantAID, int participantBID, int participantCID, int participantDID, int participantEID)
+        {
+            pictureBoxEventOG.Image = imageListPfps.Images[participantAID];
+            pictureBoxEventInt1.Image = imageListPfps.Images[participantBID];
+            pictureBoxEventInt2.Image = imageListPfps.Images[participantCID];
+            pictureBoxEventInt3.Image = imageListPfps.Images[participantDID];
+            pictureBoxEventInt4.Image = imageListPfps.Images[participantEID];
+        }
+
+        private void buttonNextEvent_Click(object sender, EventArgs e)
+        {
+            if (CloutHouse.NextEvent(this))
+            {
+                buttonNextEvent.Enabled = false;
+            }
         }
     }
 }

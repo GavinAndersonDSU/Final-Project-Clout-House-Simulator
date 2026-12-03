@@ -11,7 +11,7 @@ namespace Final_Project_Clout_House_Simulator
         public Participant ParticipantB;
 
         //constructor
-        public TwoPersonEvent(Participant participantA, Participant participantB, string interaction, string room, int traitAffected, bool isPositive, int value) : base(interaction, room, traitAffected, value)
+        public TwoPersonEvent(Participant participantA, Participant participantB, string interaction, string room, int traitAffected, int value) : base(interaction, room, traitAffected, value)
         {
             this.ParticipantA = participantA;
             this.ParticipantB = participantB;
@@ -45,7 +45,8 @@ namespace Final_Project_Clout_House_Simulator
                 ParticipantB.AddRelationship(ParticipantA.ID, Value);
             }
 
-            form.UpdateEventDescription($"{ParticipantA} and {ParticipantB} have {Interaction} in {Room}");
+            form.UpdateEventPictures(ParticipantA.ID, ParticipantB.ID, 0, 0, 0);
+            form.UpdateEventDescription($"{ParticipantA.Name} and {ParticipantB.Name} have {Interaction} in {Room}");
         }
     }
 }

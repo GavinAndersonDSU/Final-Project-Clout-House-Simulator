@@ -13,7 +13,7 @@ namespace Final_Project_Clout_House_Simulator
         public string Sign = "";
 
         //constructor
-        public SoloEvent(Participant participant, string interaction, string room, int traitAffected, bool isPositive, int value) : base(interaction, room, traitAffected, value)
+        public SoloEvent(Participant participant, string interaction, string room, int traitAffected, int value) : base(interaction, room, traitAffected, value)
         {
             this.Participant = participant;
         }
@@ -37,7 +37,9 @@ namespace Final_Project_Clout_House_Simulator
             {
                 Participant.SocialAbility += Value;
             }
-            form.UpdateEventDescription($"{Participant} has {Interaction} in {Room}");
+
+            form.UpdateEventPictures(Participant.ID, 0, 0, 0, 0);
+            form.UpdateEventDescription($"{Participant.Name} has {Interaction} in {Room}");
         }
     }
 }

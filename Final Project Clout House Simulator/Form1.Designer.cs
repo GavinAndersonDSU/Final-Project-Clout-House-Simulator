@@ -547,6 +547,7 @@
             buttonNextEvent.TabIndex = 54;
             buttonNextEvent.Text = "Next Event";
             buttonNextEvent.UseVisualStyleBackColor = true;
+            buttonNextEvent.Click += buttonNextEvent_Click;
             // 
             // buttonNextVote
             // 

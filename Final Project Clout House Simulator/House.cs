@@ -9,7 +9,7 @@ namespace Final_Project_Clout_House_Simulator
     {
         //Setup for RNG
         Random random = new Random();
-        int rand;
+        int rand, randa, randb, randc, randd;
 
         //attributes
         private List<Participant> _participants = new List<Participant>();
@@ -35,14 +35,105 @@ namespace Final_Project_Clout_House_Simulator
             else
                 return false;
         }
+        public bool NextEvent(FormCloutHouseSim form)
+        {
+            //solo
+            if (_daySchedule[0].Trait == 0)
+            {
+                rand = random.Next(0, _participants.Count);
+
+                var e = new SoloEvent(_participants[rand], _daySchedule[0].Interaction, _daySchedule[0].Room, _daySchedule[0].TraitAffected, _daySchedule[0].Value);
+                e.UpdateStats(form);
+            }
+            //duo
+            if (_daySchedule[0].Trait == 1)
+            {
+                rand = random.Next(0, _participants.Count);
+                randa = random.Next(0, _participants.Count);
+                while(randa == rand)
+                    randa = random.Next(0, _participants.Count);
+
+                var e = new TwoPersonEvent(_participants[rand], _participants[randa], _daySchedule[0].Interaction, _daySchedule[0].Room, _daySchedule[0].TraitAffected, _daySchedule[0].Value);
+                e.UpdateStats(form);
+            }
+            //group
+            if (_daySchedule[0].Trait == 2)
+            {
+                int groupSize;
+                if (_participants.Count != 5)
+                    groupSize = random.Next(3, 6);
+                else
+                    groupSize = random.Next(3, 5);
+                if(groupSize == 3)
+                {
+                    rand = random.Next(0, _participants.Count);
+                    randa = random.Next(0, _participants.Count);
+                    randb = random.Next(0, _participants.Count);
+
+                    while (randa == rand)
+                        randa = random.Next(0, _participants.Count);
+                    while (randb == rand || randb == randa)
+                        randb = random.Next(0, _participants.Count);
+
+                    var e = new GroupEvent(_participants[rand], _participants[randa], _participants[randb], _daySchedule[0].Interaction, _daySchedule[0].Room, _daySchedule[0].TraitAffected, _daySchedule[0].Value);
+                    e.UpdateStats(form);
+                }
+                if (groupSize == 4)
+                {
+                    rand = random.Next(0, _participants.Count);
+                    randa = random.Next(0, _participants.Count);
+                    randb = random.Next(0, _participants.Count);
+                    randc = random.Next(0, _participants.Count);
+
+                    while (randa == rand)
+                        randa = random.Next(0, _participants.Count);
+                    while (randb == rand || randb == randa)
+                        randb = random.Next(0, _participants.Count);
+                    while (randc == rand || randc == randa || randc == randb)
+                        randc = random.Next(0, _participants.Count);
+
+                    var e = new GroupEvent(_participants[rand], _participants[randa], _participants[randb], _participants[randc], _daySchedule[0].Interaction, _daySchedule[0].Room, _daySchedule[0].TraitAffected, _daySchedule[0].Value);
+                    e.UpdateStats(form);
+                }
+                if (groupSize == 5)
+                {
+                    rand = random.Next(0, _participants.Count);
+                    randa = random.Next(0, _participants.Count);
+                    randb = random.Next(0, _participants.Count);
+                    randc = random.Next(0, _participants.Count);
+                    randd = random.Next(0, _participants.Count);
+
+                    while (randa == rand)
+                        randa = random.Next(0, _participants.Count);
+                    while (randb == rand || randb == randa)
+                        randb = random.Next(0, _participants.Count);
+                    while (randc == rand || randc == randa || randc == randb)
+                        randc = random.Next(0, _participants.Count);
+                    while (randd == rand || randd == randa || randd == randb || randd == randc)
+                        randd = random.Next(0, _participants.Count);
+
+                    var e = new GroupEvent(_participants[rand], _participants[randa], _participants[randb], _participants[randc], _participants[randd], _daySchedule[0].Interaction, _daySchedule[0].Room, _daySchedule[0].TraitAffected, _daySchedule[0].Value);
+                    e.UpdateStats(form);
+                }
+            }
+            _daySchedule.RemoveAt(0);
+
+            if (_daySchedule.Count == 0)
+                return true;
+            else
+                return false;
+        }
         //generates a schedule of 10 events
         public void GetNewSchedule()
         {
             for(int i = 0; i<10; i++)
             {
-                rand = random.Next(1, 4);
+                if(_participants.Count > 4)
+                    rand = random.Next(1, 4);
+                else
+                    rand = random.Next(1, 3);
                 //solo event
-                if(rand == 1)
+                if (rand == 1)
                 {
                     rand = random.Next(0, _soloEvents.Count);
                     _daySchedule.Add(_soloEvents[rand]);
@@ -71,44 +162,44 @@ namespace Final_Project_Clout_House_Simulator
         //solo
         private List<EventCollection> _soloEvents = new List<EventCollection>()
         {
-            new EventCollection("done some physical training", "Game Room", 0, 5),
-            new EventCollection("fallen down the stairs and gotten injured", "Basement", 0, -3),
-            new EventCollection("read a book about manipulation", "Library", 1, 5),
-            new EventCollection("forgot how to think for a moment", "Library", 1, -3),
-            new EventCollection("been friendly with all of their housemates", "Lounge", 2, 5),
-            new EventCollection("said something borderline racist and dinner", "Dinning Hall", 2, -3)
+            new EventCollection(0, "done some physical training", "Game Room", 0, 5),
+            new EventCollection(0, "fallen down the stairs and gotten injured", "Basement", 0, -3),
+            new EventCollection(0, "read a book about manipulation", "Library", 1, 5),
+            new EventCollection(0, "forgot how to think for a moment", "Library", 1, -3),
+            new EventCollection(0, "been friendly with all of their housemates", "Lounge", 2, 5),
+            new EventCollection(0, "said something borderline racist and dinner", "Dinning Hall", 2, -3)
         };
         //duo
         private List<EventCollection> _twoPersonEvents = new List<EventCollection>()
         {
-            new EventCollection("played an exhausting game together", "Game Room", 0, 5),
-            new EventCollection("got into a physical altercation", "Ball Room", 0, -3),
-            new EventCollection("created a plan together", "Basement", 1, 5),
-            new EventCollection("realized their plan to win the game sucks", "Bedroom", 1, -3),
-            new EventCollection("chat with their friends together", "Lounge", 2, 5),
-            new EventCollection("given people the wrong idea", "Ball Room", 2, -3),
-            new EventCollection("a nice chat about their past", "Bedroom", 3, 2),
-            new EventCollection("agreed to protect each other in the game", "Basement", 3, 5),
-            new EventCollection("made a ride or die pact together", "Game Room", 3, 10),
-            new EventCollection("a small disagreement", "Lounge", 3, -1),
-            new EventCollection("gotten into a scuttle", "Ball Room", 3, -3),
-            new EventCollection("a major long lasting fight", "Bedroom", 3, -7)
+            new EventCollection(1, "played an exhausting game together", "Game Room", 0, 5),
+            new EventCollection(1, "got into a physical altercation", "Ball Room", 0, -3),
+            new EventCollection(1, "created a plan together", "Basement", 1, 5),
+            new EventCollection(1, "realized their plan to win the game sucks", "Bedroom", 1, -3),
+            new EventCollection(1, "chat with their friends together", "Lounge", 2, 5),
+            new EventCollection(1, "given people the wrong idea", "Ball Room", 2, -3),
+            new EventCollection(1, "a nice chat about their past", "Bedroom", 3, 2),
+            new EventCollection(1, "agreed to protect each other in the game", "Basement", 3, 5),
+            new EventCollection(1, "made a ride or die pact together", "Game Room", 3, 10),
+            new EventCollection(1, "a small disagreement", "Lounge", 3, -1),
+            new EventCollection(1, "gotten into a scuttle", "Ball Room", 3, -3),
+            new EventCollection(1, "a major long lasting fight", "Bedroom", 3, -7)
         };
         //group
         private List<EventCollection> _groupEvents = new List<EventCollection>()
         {
-            new EventCollection("played some playground games inside", "Lounge", 0, 5),
-            new EventCollection("flipped a table with them all on it", "Dinning Hall", 0, -3),
-            new EventCollection("pulled out a conspiracy board to make a master plan", "Library", 1, 5),
-            new EventCollection("all forgoten the objective of the game", "Ball Room", 1, -3),
-            new EventCollection("made breakfast for everyone", "Kitchen", 2, 5),
-            new EventCollection("done something sneaky together and the others are upset", "Basement", 2, -3),
-            new EventCollection("all had a nice chat about their past", "Bedroom", 3, 2),
-            new EventCollection("a discussion about how to all make it further in the game together", "Basement", 3, 5),
-            new EventCollection("an amazing bonding session lasting through the ages", "Game Room", 3, 10),
-            new EventCollection("all have small disagreement", "Lounge", 3, -1),
-            new EventCollection("gotten into a scuttle", "Ball Room", 3, -3),
-            new EventCollection("a giant group fight that shakes the house", "Ball Room", 3, -7)
+            new EventCollection(2, "played some playground games inside", "Lounge", 0, 5),
+            new EventCollection(2, "flipped a table with them all on it", "Dinning Hall", 0, -3),
+            new EventCollection(2, "pulled out a conspiracy board to make a master plan", "Library", 1, 5),
+            new EventCollection(2, "all forgoten the objective of the game", "Ball Room", 1, -3),
+            new EventCollection(2, "made breakfast for everyone", "Kitchen", 2, 5),
+            new EventCollection(2, "done something sneaky together and the others are upset", "Basement", 2, -3),
+            new EventCollection(2, "all had a nice chat about their past", "Bedroom", 3, 2),
+            new EventCollection(2, "a discussion about how to all make it further in the game together", "Basement", 3, 5),
+            new EventCollection(2, "an amazing bonding session lasting through the ages", "Game Room", 3, 10),
+            new EventCollection(2, "all have small disagreement", "Lounge", 3, -1),
+            new EventCollection(2, "gotten into a scuttle", "Ball Room", 3, -3),
+            new EventCollection(2, "a giant group fight that shakes the house", "Ball Room", 3, -7)
         };
     }
 }

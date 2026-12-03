@@ -12,14 +12,14 @@ namespace Final_Project_Clout_House_Simulator
 
         //constructor
         //3 member group
-        public GroupEvent(Participant a, Participant b, Participant c, string interaction, string room, int traitAffected, bool isPositive, int value) : base(interaction, room, traitAffected, value)
+        public GroupEvent(Participant a, Participant b, Participant c, string interaction, string room, int traitAffected, int value) : base(interaction, room, traitAffected, value)
         {
             _participants.Add(a);
             _participants.Add(b);
             _participants.Add(c);
         }
         //4 member group
-        public GroupEvent(Participant a, Participant b, Participant c, Participant d, string interaction, string room, int traitAffected, bool isPositive, int value) : base(interaction, room, traitAffected, value)
+        public GroupEvent(Participant a, Participant b, Participant c, Participant d, string interaction, string room, int traitAffected, int value) : base(interaction, room, traitAffected, value)
         {
             _participants.Add(a);
             _participants.Add(b);
@@ -27,7 +27,7 @@ namespace Final_Project_Clout_House_Simulator
             _participants.Add(d);
         }
         //5 member ground
-        public GroupEvent(Participant a, Participant b, Participant c, Participant d, Participant e, string interaction, string room, int traitAffected, bool isPositive, int value) : base(interaction, room, traitAffected, value)
+        public GroupEvent(Participant a, Participant b, Participant c, Participant d, Participant e, string interaction, string room, int traitAffected, int value) : base(interaction, room, traitAffected, value)
         {
             _participants.Add(a);
             _participants.Add(b);
@@ -77,11 +77,20 @@ namespace Final_Project_Clout_House_Simulator
             }
 
             if (_participants.Count == 3)
-                form.UpdateEventDescription($"{_participants[0]}, {_participants[1]} and {_participants[2]} have {Interaction} in {Room}");
-            if (_participants.Count == 3)
-                form.UpdateEventDescription($"{_participants[0]}, {_participants[1]}, {_participants[2]} and {_participants[3]} have {Interaction} in {Room}");
-            if (_participants.Count == 3)
-                form.UpdateEventDescription($"{_participants[0]}, {_participants[1]}, {_participants[2]}, {_participants[3]} and {_participants[4]} have {Interaction} in {Room}");
+            {
+                form.UpdateEventPictures(_participants[0].ID, _participants[1].ID, _participants[2].ID, 0, 0);
+                form.UpdateEventDescription($"{_participants[0].Name}, {_participants[1].Name} and {_participants[2].Name} have {Interaction} in {Room}");
+            }
+            if (_participants.Count == 4)
+            {
+                form.UpdateEventPictures(_participants[0].ID, _participants[1].ID, _participants[2].ID, _participants[3].ID, 0);
+                form.UpdateEventDescription($"{_participants[0].Name}, {_participants[1].Name}, {_participants[2].Name} and {_participants[3].Name} have {Interaction} in {Room}");
+            }
+            if (_participants.Count == 5)
+            {
+                form.UpdateEventPictures(_participants[0].ID, _participants[1].ID, _participants[2].ID, _participants[3].ID, _participants[4].ID);
+                form.UpdateEventDescription($"{_participants[0].Name}, {_participants[1].Name}, {_participants[2].Name}, {_participants[3].Name} and {_participants[4].Name} have {Interaction} in {Room}");
+            }
         }
     }
 }
