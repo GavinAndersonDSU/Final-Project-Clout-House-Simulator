@@ -8,16 +8,14 @@ namespace Final_Project_Clout_House_Simulator
     {
         //attributes
         public Participant Participant;
-        public string Interaction;
         //used for description
         public string Trait = "";
         public string Sign = "";
 
         //constructor
-        public SoloEvent(Participant participant, string interaction, string room, int traitAffected, bool isPositive, int value) : base(room, traitAffected, value)
+        public SoloEvent(Participant participant, string interaction, string room, int traitAffected, bool isPositive, int value) : base(interaction, room, traitAffected, value)
         {
             this.Participant = participant;
-            this.Interaction = interaction;
         }
 
         //methods

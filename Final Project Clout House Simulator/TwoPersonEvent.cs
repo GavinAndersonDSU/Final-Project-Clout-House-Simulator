@@ -9,14 +9,12 @@ namespace Final_Project_Clout_House_Simulator
         //attributes
         public Participant ParticipantA;
         public Participant ParticipantB;
-        public string Interaction;
 
         //constructor
-        public TwoPersonEvent(Participant participantA, Participant participantB, string interaction, string room, int traitAffected, bool isPositive, int value) : base(room, traitAffected, value)
+        public TwoPersonEvent(Participant participantA, Participant participantB, string interaction, string room, int traitAffected, bool isPositive, int value) : base(interaction, room, traitAffected, value)
         {
             this.ParticipantA = participantA;
             this.ParticipantB = participantB;
-            this.Interaction = interaction;
         }
 
         //methods
