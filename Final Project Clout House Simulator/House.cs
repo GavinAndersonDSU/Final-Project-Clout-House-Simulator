@@ -7,11 +7,15 @@ namespace Final_Project_Clout_House_Simulator
 {
     public class House
     {
+        //Setup for RNG
+        Random random = new Random();
+        int rand;
+
         //attributes
         private List<Participant> _participants = new List<Participant>();
         private List<int> _allVotes = new List<int>();
         public int DayNumber;
-        //DaySchedule When Event Class is Made
+        private List<EventCollection> _daySchedule = new List<EventCollection>();
 
         //constructor
 
@@ -30,6 +34,33 @@ namespace Final_Project_Clout_House_Simulator
                 return true;
             else
                 return false;
+        }
+        //generates a schedule of 10 events
+        public void GetNewSchedule()
+        {
+            for(int i = 0; i<10; i++)
+            {
+                rand = random.Next(1, 4);
+                //solo event
+                if(rand == 1)
+                {
+                    rand = random.Next(0, _soloEvents.Count);
+                    _daySchedule.Add(_soloEvents[rand]);
+
+                }
+                //duo event
+                if (rand == 2)
+                {
+                    rand = random.Next(0, _twoPersonEvents.Count);
+                    _daySchedule.Add(_twoPersonEvents[rand]);
+                }
+                //group event
+                if (rand == 3)
+                {
+                    rand = random.Next(0, _groupEvents.Count);
+                    _daySchedule.Add(_groupEvents[rand]);
+                }
+            }
         }
         public int CountParticipants()
         {
