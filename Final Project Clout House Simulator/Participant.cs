@@ -27,5 +27,23 @@ namespace Final_Project_Clout_House_Simulator
             var r = new Relationship(relationshipWith, value);
             _relationships.Add(r);
         }
+        //gets the current relationship with a contestant by condensing all of their relationships with that person into 1 and returning the value
+        public double GetRelationshipTotal(int id)
+        {
+            double Total = 0;
+
+            for (int i = _relationships.Count - 1; i >= 0; i--)
+            {
+                if (_relationships[i].RelationshipWith == id)
+                {
+                    Total += _relationships[i].Value;
+                    _relationships.RemoveAt(i);
+                }
+            }
+
+            _relationships.Add(new Relationship(id, Total));
+
+            return Total;
+        }
     }
 }
