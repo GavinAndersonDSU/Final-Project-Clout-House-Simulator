@@ -10,6 +10,7 @@ namespace Final_Project_Clout_House_Simulator
         public int[] Votes = new int[0];
         public int i = 1;
         public int ties = 0;
+        public bool HideVotes = false;
 
         public FormCloutHouseSim()
         {
@@ -121,10 +122,12 @@ namespace Final_Project_Clout_House_Simulator
 
         private void buttonNextEvent_Click(object sender, EventArgs e)
         {
+            //Checks if There is a Next Event and Has gone past the events over screen
             if (CloutHouse.NextEvent(this) && EventsOver == false)
             {
                 EventsOver = true;
             }
+            //Checks if Events over has gone past
             if (EventsOver)
             {
                 buttonNextEvent.Enabled = false;
@@ -139,6 +142,22 @@ namespace Final_Project_Clout_House_Simulator
         //Functions for next vote click, reveals one vote at a time
         private void buttonNextVote_Click(object sender, EventArgs e)
         {
+            if (HideVotes)
+            {
+                pictureBoxVote1.Image = imageListPfps.Images[0];
+                pictureBoxVote2.Image = imageListPfps.Images[0];
+                pictureBoxVote3.Image = imageListPfps.Images[0];
+                pictureBoxVote4.Image = imageListPfps.Images[0];
+                pictureBoxVote5.Image = imageListPfps.Images[0];
+                pictureBoxVote6.Image = imageListPfps.Images[0];
+                pictureBoxVote7.Image = imageListPfps.Images[0];
+                pictureBoxVote8.Image = imageListPfps.Images[0];
+                pictureBoxVote9.Image = imageListPfps.Images[0];
+                pictureBoxVote10.Image = imageListPfps.Images[0];
+                pictureBoxVote11.Image = imageListPfps.Images[0];
+                pictureBoxVote12.Image = imageListPfps.Images[0];
+                HideVotes = false;
+            }
             //Shows one vote at a time
             PictureBox pb = (PictureBox)this.Controls.Find($"pictureBoxVote{i}", true)[0];
             pb.Image = imageListPfps.Images[Votes[i - 1]];
@@ -157,18 +176,7 @@ namespace Final_Project_Clout_House_Simulator
                 CloutHouse.GetNewSchedule();
                 ties = 0;
                 i = 0;
-                pictureBoxVote1.Image = imageListPfps.Images[0];
-                pictureBoxVote2.Image = imageListPfps.Images[0];
-                pictureBoxVote3.Image = imageListPfps.Images[0];
-                pictureBoxVote4.Image = imageListPfps.Images[0];
-                pictureBoxVote5.Image = imageListPfps.Images[0];
-                pictureBoxVote6.Image = imageListPfps.Images[0];
-                pictureBoxVote7.Image = imageListPfps.Images[0];
-                pictureBoxVote8.Image = imageListPfps.Images[0];
-                pictureBoxVote9.Image = imageListPfps.Images[0];
-                pictureBoxVote10.Image = imageListPfps.Images[0];
-                pictureBoxVote11.Image = imageListPfps.Images[0];
-                pictureBoxVote12.Image = imageListPfps.Images[0];
+                HideVotes = true;
             }
             //If someone doesn't have the most ammount of votes and first tie
             else if (i == CloutHouse.CountParticipants() && ties == 0)
@@ -176,6 +184,7 @@ namespace Final_Project_Clout_House_Simulator
                 Votes = CloutHouse.EliminationCeremony(this);
                 i = 0;
                 ties++;
+                HideVotes = true;
             }
             //Second tie
             else if (i == CloutHouse.CountParticipants() && ties != 0)
@@ -192,18 +201,7 @@ namespace Final_Project_Clout_House_Simulator
                 CloutHouse.GetNewSchedule();
                 ties = 0;
                 i = 0;
-                pictureBoxVote1.Image = imageListPfps.Images[0];
-                pictureBoxVote2.Image = imageListPfps.Images[0];
-                pictureBoxVote3.Image = imageListPfps.Images[0];
-                pictureBoxVote4.Image = imageListPfps.Images[0];
-                pictureBoxVote5.Image = imageListPfps.Images[0];
-                pictureBoxVote6.Image = imageListPfps.Images[0];
-                pictureBoxVote7.Image = imageListPfps.Images[0];
-                pictureBoxVote8.Image = imageListPfps.Images[0];
-                pictureBoxVote9.Image = imageListPfps.Images[0];
-                pictureBoxVote10.Image = imageListPfps.Images[0];
-                pictureBoxVote11.Image = imageListPfps.Images[0];
-                pictureBoxVote12.Image = imageListPfps.Images[0];
+                HideVotes = true;
             }
             i++;
         }
