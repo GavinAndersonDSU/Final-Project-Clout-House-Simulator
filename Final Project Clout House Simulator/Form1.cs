@@ -7,6 +7,9 @@ namespace Final_Project_Clout_House_Simulator
     {
         private House CloutHouse = new House();
         private bool EventsOver = false;
+        public int[] Votes = new int[0];
+        public int i = 1;
+        public int ties = 0;
 
         public FormCloutHouseSim()
         {
@@ -125,11 +128,84 @@ namespace Final_Project_Clout_House_Simulator
             if (EventsOver)
             {
                 buttonNextEvent.Enabled = false;
+                buttonNextVote.Enabled = true;
                 int WinnerID = CloutHouse.GetChallengeWinner();
                 Participant p = CloutHouse.SearchParticipant(WinnerID);
                 var winEvent = new SoloEvent(p, "won the immunity challenge and cannot be voted out this round", "", 0, 0);
                 winEvent.UpdateStats(this);
+                Votes = CloutHouse.EliminationCeremony(this);
             }
+        }
+        //Functions for next vote click, reveals one vote at a time
+        private void buttonNextVote_Click(object sender, EventArgs e)
+        {
+            //Shows one vote at a time
+            PictureBox pb = (PictureBox)this.Controls.Find($"pictureBoxVote{i}", true)[0];
+            pb.Image = imageListPfps.Images[Votes[i - 1]];
+            labelVotes.Text = $"Vote {i}: {CloutHouse.SearchParticipant(Votes[i - 1]).Name}";
+            //Boelans for when all votes have breen read, first one is if someone has most ammount of votes
+            if (i == CloutHouse.CountParticipants() && Votes[CloutHouse.CountParticipants()] != -1)
+            {
+                buttonNextEvent.Enabled = true;
+                buttonNextVote.Enabled = false;
+                var winEvent = new SoloEvent(CloutHouse.SearchParticipant(Votes[i]), "recieved the most votes and is eliminated", "", 0, 0);
+                CloutHouse.RemoveContestant(Votes[i]);
+                EventsOver = false;
+                PictureBox pb2 = (PictureBox)this.Controls.Find($"pictureBoxParticipant{Votes[i]}", true)[0];
+                pb2.Image = imageListPfps.Images[0];
+                winEvent.UpdateStats(this);
+                CloutHouse.GetNewSchedule();
+                ties = 0;
+                i = 0;
+                pictureBoxVote1.Image = imageListPfps.Images[0];
+                pictureBoxVote2.Image = imageListPfps.Images[0];
+                pictureBoxVote3.Image = imageListPfps.Images[0];
+                pictureBoxVote4.Image = imageListPfps.Images[0];
+                pictureBoxVote5.Image = imageListPfps.Images[0];
+                pictureBoxVote6.Image = imageListPfps.Images[0];
+                pictureBoxVote7.Image = imageListPfps.Images[0];
+                pictureBoxVote8.Image = imageListPfps.Images[0];
+                pictureBoxVote9.Image = imageListPfps.Images[0];
+                pictureBoxVote10.Image = imageListPfps.Images[0];
+                pictureBoxVote11.Image = imageListPfps.Images[0];
+                pictureBoxVote12.Image = imageListPfps.Images[0];
+            }
+            //If someone doesn't have the most ammount of votes and first tie
+            else if (i == CloutHouse.CountParticipants() && ties == 0)
+            {
+                Votes = CloutHouse.EliminationCeremony(this);
+                i = 0;
+                ties++;
+            }
+            //Second tie
+            else if (i == CloutHouse.CountParticipants() && ties != 0)
+            {
+                buttonNextEvent.Enabled = true;
+                buttonNextVote.Enabled = false;
+                int ID = CloutHouse.GetRandomParticipantID();
+                var winEvent = new SoloEvent(CloutHouse.SearchParticipant(ID), "has been randomly eliminated after the votes tied twic", "", 0, 0);
+                CloutHouse.RemoveContestant(ID);
+                EventsOver = false;
+                PictureBox pb2 = (PictureBox)this.Controls.Find($"pictureBoxParticipant{ID}", true)[0];
+                pb2.Image = imageListPfps.Images[0];
+                winEvent.UpdateStats(this);
+                CloutHouse.GetNewSchedule();
+                ties = 0;
+                i = 0;
+                pictureBoxVote1.Image = imageListPfps.Images[0];
+                pictureBoxVote2.Image = imageListPfps.Images[0];
+                pictureBoxVote3.Image = imageListPfps.Images[0];
+                pictureBoxVote4.Image = imageListPfps.Images[0];
+                pictureBoxVote5.Image = imageListPfps.Images[0];
+                pictureBoxVote6.Image = imageListPfps.Images[0];
+                pictureBoxVote7.Image = imageListPfps.Images[0];
+                pictureBoxVote8.Image = imageListPfps.Images[0];
+                pictureBoxVote9.Image = imageListPfps.Images[0];
+                pictureBoxVote10.Image = imageListPfps.Images[0];
+                pictureBoxVote11.Image = imageListPfps.Images[0];
+                pictureBoxVote12.Image = imageListPfps.Images[0];
+            }
+            i++;
         }
     }
 }

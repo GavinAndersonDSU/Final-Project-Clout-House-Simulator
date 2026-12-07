@@ -557,6 +557,7 @@
             buttonNextVote.TabIndex = 55;
             buttonNextVote.Text = "Next Vote";
             buttonNextVote.UseVisualStyleBackColor = true;
+            buttonNextVote.Click += buttonNextVote_Click;
             // 
             // textBoxRegisterParticipantName
             // 

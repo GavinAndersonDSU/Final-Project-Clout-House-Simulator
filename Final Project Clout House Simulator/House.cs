@@ -84,6 +84,48 @@ namespace Final_Project_Clout_House_Simulator
             ImmuneContestant = Winner;
             return Winner;
         }
+        public int[] EliminationCeremony(FormCloutHouseSim form)
+        {
+            //The + 1 is the player with the most votes
+            int[] Votes = new int[_participants.Count + 1];
+            int[] VoteCount = new int[_participants.Count];
+            int HighestVotes = -1;
+            //gets a random vote from every player
+            for (int i=0; i < _participants.Count; i++)
+            {
+                Votes[i] = _participants[i].GetRandomVote(_participants, ImmuneContestant);
+            }
+            //Counts the votes
+            for (int j = 0; j < _participants.Count; j++)
+            {
+                for (int k = 0; k < _participants.Count; k++)
+                {
+                    if (Votes[j] == _participants[k].ID)
+                        VoteCount[k]++;
+                }
+            }
+            //Figures out who has the most votes
+            for (int i = 0; i < VoteCount.Length; i++)
+            {
+                if (VoteCount[i] > HighestVotes)
+                {
+                    HighestVotes = VoteCount[i];
+                    Votes[_participants.Count] = _participants[i].ID;
+                }
+            }
+            //Checks for ties
+            int TiedParticipants = 0;
+
+            for (int i = 0; i < VoteCount.Length; i++)
+            {
+                if (VoteCount[i] == HighestVotes)
+                    TiedParticipants++;
+            }
+            //Checks if there was a tie and sets votes to -1 if there was
+            if (TiedParticipants > 1)
+                Votes[_participants.Count] = -1;
+            return Votes;
+        }
         public bool NextEvent(FormCloutHouseSim form)
         {
             //solo
@@ -218,7 +260,17 @@ namespace Final_Project_Clout_House_Simulator
             //Don't think this should ever trigger, but here to stop warnings.
             return _participants[0];
         }
-
+        //Gets a random contestant
+        public int GetRandomParticipantID()
+        {
+            int rand = random.Next(0, _participants.Count);
+            return _participants[rand].ID;
+        }
+        public void RemoveContestant(int id)
+        {
+            Participant p = SearchParticipant(id);
+            _participants.Remove(p);
+        }
         //List of All Events
         //solo
         private List<EventCollection> _soloEvents = new List<EventCollection>()
