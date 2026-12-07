@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Eventing.Reader;
 using System.Reflection;
 using System.Text;
 
@@ -16,6 +17,7 @@ namespace Final_Project_Clout_House_Simulator
         private List<int> _allVotes = new List<int>();
         public int DayNumber;
         private List<EventCollection> _daySchedule = new List<EventCollection>();
+        public int ImmuneContestant = 0;
 
         //constructor
 
@@ -34,6 +36,53 @@ namespace Final_Project_Clout_House_Simulator
                 return true;
             else
                 return false;
+        }
+        public int GetChallengeWinner()
+        {
+            int i = 0;
+            int[] ParticipantIDs = new int[_participants.Count];
+            double[] ParticipantChallengeScores = new double[_participants.Count];
+            double Lowest;
+            double HighestVotePts = -1;
+            int Winner;
+            //Gets all initial participant IDs that are still in the game
+            foreach (Participant p in _participants)
+            {
+                ParticipantIDs[i] = p.ID;
+                ParticipantChallengeScores[i] = p.ChallengeAbility;
+                i++;
+            }
+            Winner = ParticipantIDs[0];
+            //Finds the lowest relationship value
+            Lowest = ParticipantChallengeScores[0];
+            for (int j = 1; j < ParticipantChallengeScores.Length; j++)
+            {
+                if (ParticipantChallengeScores[j] < Lowest)
+                    Lowest = ParticipantChallengeScores[j];
+            }
+            //Increases everyone's challenge value by the lowest
+            for (int k = 0; k < ParticipantChallengeScores.Length; k++)
+                ParticipantChallengeScores[k] = ParticipantChallengeScores[k] - Lowest + 1;
+            //Compares all of the challenge values to winner
+            for (int l = 0; l < ParticipantChallengeScores.Length; l++)
+            {
+                rand = random.Next(0, (int)Math.Round(ParticipantChallengeScores[l]) + 1);
+                if (rand > HighestVotePts)
+                {
+                    HighestVotePts = rand;
+                    Winner = ParticipantIDs[l];
+                }
+                //tie breaker
+                else if (rand == HighestVotePts)
+                {
+                    rand = random.Next(0, 2);
+                    if (rand == 1)
+                        Winner = ParticipantIDs[l];
+                }
+            }
+            //returns winner and sets the immune contestant to the winner
+            ImmuneContestant = Winner;
+            return Winner;
         }
         public bool NextEvent(FormCloutHouseSim form)
         {
@@ -153,9 +202,21 @@ namespace Final_Project_Clout_House_Simulator
                 }
             }
         }
+        //Counts the Participants
         public int CountParticipants()
         {
             return _participants.Count;
+        }
+        //Returns participant by their ID
+        public Participant SearchParticipant(int id)
+        {
+            foreach (Participant p in _participants)
+            {
+                if (p.ID == id)
+                    return p;
+            }
+            //Don't think this should ever trigger, but here to stop warnings.
+            return _participants[0];
         }
 
         //List of All Events
@@ -167,7 +228,7 @@ namespace Final_Project_Clout_House_Simulator
             new EventCollection(0, "read a book about manipulation", "Library", 1, 5),
             new EventCollection(0, "forgot how to think for a moment", "Library", 1, -3),
             new EventCollection(0, "been friendly with all of their housemates", "Lounge", 2, 5),
-            new EventCollection(0, "said something borderline racist and dinner", "Dinning Hall", 2, -3)
+            new EventCollection(0, "said something borderline racist at dinner", "Dinning Hall", 2, -3)
         };
         //duo
         private List<EventCollection> _twoPersonEvents = new List<EventCollection>()
@@ -189,7 +250,7 @@ namespace Final_Project_Clout_House_Simulator
         private List<EventCollection> _groupEvents = new List<EventCollection>()
         {
             new EventCollection(2, "played some playground games inside", "Lounge", 0, 5),
-            new EventCollection(2, "flipped a table with them all on it", "Dinning Hall", 0, -3),
+            new EventCollection(2, "flipped a table with them all on it", "Dining Hall", 0, -3),
             new EventCollection(2, "pulled out a conspiracy board to make a master plan", "Library", 1, 5),
             new EventCollection(2, "all forgoten the objective of the game", "Ball Room", 1, -3),
             new EventCollection(2, "made breakfast for everyone", "Kitchen", 2, 5),

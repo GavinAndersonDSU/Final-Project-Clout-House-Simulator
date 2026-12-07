@@ -1,10 +1,12 @@
 using System.Xml.Linq;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 
 namespace Final_Project_Clout_House_Simulator
 {
     public partial class FormCloutHouseSim : Form
     {
         private House CloutHouse = new House();
+        private bool EventsOver = false;
 
         public FormCloutHouseSim()
         {
@@ -116,9 +118,17 @@ namespace Final_Project_Clout_House_Simulator
 
         private void buttonNextEvent_Click(object sender, EventArgs e)
         {
-            if (CloutHouse.NextEvent(this))
+            if (CloutHouse.NextEvent(this) && EventsOver == false)
+            {
+                EventsOver = true;
+            }
+            if (EventsOver)
             {
                 buttonNextEvent.Enabled = false;
+                int WinnerID = CloutHouse.GetChallengeWinner();
+                Participant p = CloutHouse.SearchParticipant(WinnerID);
+                var winEvent = new SoloEvent(p, "won the immunity challenge and cannot be voted out this round", "", 0, 0);
+                winEvent.UpdateStats(this);
             }
         }
     }

@@ -14,9 +14,9 @@ namespace Final_Project_Clout_House_Simulator
         //attributes
         public int ID { get; private set; }
         public string Name { get; set; }
-        public double SocialAbility;
-        public double StrategicAbility;
-        public double ChallengeAbility;
+        public double SocialAbility = 0;
+        public double StrategicAbility = 0;
+        public double ChallengeAbility = 0;
         private List<Relationship> _relationships = new List<Relationship>();
 
         //constructor
@@ -50,14 +50,14 @@ namespace Final_Project_Clout_House_Simulator
 
             return Total;
         }
-        public int GetRandomVote(List<Participant> participants)
+        public int GetRandomVote(List<Participant> participants, int immuneParticipant)
         {
             int i = 0;
             int[] ParticipantIDs = new int[participants.Count];
             double[] ParticipantRelationship = new double[participants.Count];
-            double Lowest;
-            double HighestVotePts = 0;
-            int Vote;
+            double Highest;
+            double HighestVotePts = -1;
+            int Vote = -1;
             //Gets all initial participant IDs that are still in the game
             foreach (Participant p in participants)
             {
@@ -65,32 +65,36 @@ namespace Final_Project_Clout_House_Simulator
                 ParticipantRelationship[i] = GetRelationshipTotal(p.ID);
                 i++;
             }
-            Vote = ParticipantIDs[0];
-            //Finds the lowest relationship value
-            Lowest = ParticipantRelationship[0];
+            //Finds the Highest relationship value
+            Highest = ParticipantRelationship[0];
             for(int j = 1; j<ParticipantRelationship.Length; j++)
             {
-                if (ParticipantRelationship[j] < Lowest)
-                    Lowest = ParticipantRelationship[j];
+                if (ParticipantRelationship[j] > Highest)
+                    Highest = ParticipantRelationship[j];
             }
-            //Increases everyone's relationship value by the lowest
+            //Decreases everyone's relationship value by the Highest (making every number negative) and makes it positive
             for (int k = 0; k < ParticipantRelationship.Length; k++)
-                ParticipantRelationship[k] += (Lowest+1);
+            {
+                ParticipantRelationship[k] = Highest - ParticipantRelationship[k] + 1;
+            }
             //Compares all of the relationships to a vote
             for(int l = 0; l < ParticipantRelationship.Length; l++)
             {
-                rand = random.Next(0, (int)Math.Round(ParticipantRelationship[l]) + 1);
-                if (rand > HighestVotePts)
+                if(ParticipantIDs[l] != immuneParticipant)
                 {
-                    HighestVotePts = rand;
-                    Vote = ParticipantIDs[l];
-                }
-                //tie breaker
-                else if(rand == HighestVotePts)
-                {
-                    rand = random.Next(0, 2);
-                    if(rand == 1)
+                    rand = random.Next(0, (int)Math.Round(ParticipantRelationship[l]) + 1);
+                    if (rand > HighestVotePts)
+                    {
+                        HighestVotePts = rand;
                         Vote = ParticipantIDs[l];
+                    }
+                    //tie breaker
+                    else if (rand == HighestVotePts)
+                    {
+                        rand = random.Next(0, 2);
+                        if (rand == 1)
+                            Vote = ParticipantIDs[l];
+                    }
                 }
             }
             //returns the vote it got
