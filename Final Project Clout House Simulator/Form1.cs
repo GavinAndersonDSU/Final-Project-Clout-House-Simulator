@@ -142,6 +142,8 @@ namespace Final_Project_Clout_House_Simulator
                 Participant p = CloutHouse.SearchParticipant(WinnerID);
                 var winEvent = new SoloEvent(p, "won the immunity challenge and cannot be voted out this round", "", 0, 0);
                 winEvent.UpdateStats(this);
+                CloutHouse.StragicEffects();
+                CloutHouse.SocialEffects();
                 Votes = CloutHouse.EliminationCeremony(this);
             }
         }
@@ -229,6 +231,7 @@ namespace Final_Project_Clout_House_Simulator
             }
             i++;
         }
+        //FOR THE FINALE BUTTON!!! For some reason even though it's named right in the form, it won't let me change this name, but it wors so it works.
         private void button2_Click(object sender, EventArgs e)
         {
             //Winner of final challenge

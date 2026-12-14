@@ -246,6 +246,60 @@ namespace Final_Project_Clout_House_Simulator
                 }
             }
         }
+        //Performs the effect of the social stat
+        public void SocialEffects()
+        {
+            double Highest = _participants[0].SocialAbility;
+            foreach (Participant p in _participants)
+            {
+                if (p.SocialAbility > Highest)
+                    Highest = p.SocialAbility;
+            }
+            foreach (Participant p in _participants)
+            {
+                double Difference = Highest - p.SocialAbility;
+                int Points = 0;
+
+                if (Difference == 0)
+                    Points = 3;
+                else if (Difference <= 10)
+                    Points = 2;
+                else if (Difference <= 25)
+                    Points = 1;
+                foreach (Participant p2 in _participants)
+                {
+                    if (p2.ID != p.ID)
+                        p2.AddRelationship(p.ID, Points);
+                }
+            }
+        }
+        //Performs the effect of the strategic stat
+        public void StragicEffects()
+        {
+            double Highest = _participants[0].StrategicAbility;
+            foreach (Participant p in _participants)
+            {
+                if (p.StrategicAbility > Highest)
+                    Highest = p.StrategicAbility;
+            }
+            foreach (Participant p in _participants)
+            {
+                double Difference = Highest - p.StrategicAbility;
+                int Points = 0;
+
+                if (Difference == 0)
+                    Points = 5;
+                else if (Difference <= 3)
+                    Points = 3;
+                else if (Difference <= 10)
+                    Points = 1;
+                foreach (Participant p2 in _participants)
+                {
+                    if (p2.ID != p.ID)
+                        p2.AddRelationship(p.ID, Points);
+                }
+            }
+        }
         //Counts the Participants
         public int CountParticipants()
         {
