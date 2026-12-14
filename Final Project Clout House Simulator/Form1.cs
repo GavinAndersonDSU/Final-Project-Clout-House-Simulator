@@ -9,8 +9,11 @@ namespace Final_Project_Clout_House_Simulator
         private bool EventsOver = false;
         public int[] Votes = new int[0];
         public int i = 1;
+        public int f = 1;
         public int ties = 0;
         public bool HideVotes = false;
+        public int WinnerID;
+        public int FinalVote;
 
         public FormCloutHouseSim()
         {
@@ -78,31 +81,34 @@ namespace Final_Project_Clout_House_Simulator
                     CloutHouse.GetNewSchedule();
                     CloutHouse.NextEvent(this);
                 }
-
             //make the textbox empty
             textBoxRegisterParticipantName.Text = "";
+            //gets count of participants in house
+            int NumOfParticipants = CloutHouse.CountParticipants();
+            //if that many are in, enable the finish button
+            if (NumOfParticipants >= 3 && NumOfParticipants < 12)
+            {
+                buttonFinish.Enabled = true;
+            }
         }
 
         private void buttonFinish_Click(object sender, EventArgs e)
         {
             //gets count of participants in house
             int NumOfParticipants = CloutHouse.CountParticipants();
-            if (NumOfParticipants >= 3)
-            {
-                //updates buttons
-                buttonRegister.Enabled = false;
-                buttonFinish.Enabled = false;
-                buttonNextEvent.Enabled = true;
-                //starts day 1
-                CloutHouse.GetNewSchedule();
-                CloutHouse.NextEvent(this);
+            //updates buttons
+            buttonRegister.Enabled = false;
+            buttonFinish.Enabled = false;
+            buttonNextEvent.Enabled = true;
+            //starts day 1
+            CloutHouse.GetNewSchedule();
+            CloutHouse.NextEvent(this);
 
-                //sets all non-player icons to the default
-                for (int i = 0; i < 12 - NumOfParticipants; i++)
-                {
-                    PictureBox pb = (PictureBox)this.Controls.Find($"pictureBoxParticipant{12 - i}", true)[0];
-                    pb.Image = imageListPfps.Images[0];
-                }
+            //sets all non-player icons to the default
+            for (int i = 0; i < 12 - NumOfParticipants; i++)
+            {
+                PictureBox pb = (PictureBox)this.Controls.Find($"pictureBoxParticipant{12 - i}", true)[0];
+                pb.Image = imageListPfps.Images[0];
             }
         }
         //updates event description
@@ -173,7 +179,16 @@ namespace Final_Project_Clout_House_Simulator
                 PictureBox pb2 = (PictureBox)this.Controls.Find($"pictureBoxParticipant{Votes[i]}", true)[0];
                 pb2.Image = imageListPfps.Images[0];
                 winEvent.UpdateStats(this);
-                CloutHouse.GetNewSchedule();
+                if (CloutHouse.CountParticipants() > 3)
+                {
+                    CloutHouse.GetNewSchedule();
+                }
+                else
+                {
+                    buttonNextEvent.Enabled = false;
+                    buttonNextVote.Enabled = false;
+                    buttonFinale.Enabled = true;
+                }
                 ties = 0;
                 i = 0;
                 HideVotes = true;
@@ -198,12 +213,76 @@ namespace Final_Project_Clout_House_Simulator
                 PictureBox pb2 = (PictureBox)this.Controls.Find($"pictureBoxParticipant{ID}", true)[0];
                 pb2.Image = imageListPfps.Images[0];
                 winEvent.UpdateStats(this);
-                CloutHouse.GetNewSchedule();
+                if (CloutHouse.CountParticipants() > 3)
+                {
+                    CloutHouse.GetNewSchedule();
+                }
+                else
+                {
+                    buttonNextEvent.Enabled = false;
+                    buttonNextVote.Enabled = false;
+                    buttonFinale.Enabled = true;
+                }
                 ties = 0;
                 i = 0;
                 HideVotes = true;
             }
             i++;
+        }
+        private void button2_Click(object sender, EventArgs e)
+        {
+            //Winner of final challenge
+            if(f == 1)
+            {
+                WinnerID = CloutHouse.GetChallengeWinner();
+                Participant p = CloutHouse.SearchParticipant(WinnerID);
+                var winEvent = new SoloEvent(p, "won the final immunity challenge and now gets the only vote this round", "", 0, 0);
+                winEvent.UpdateStats(this);
+            }
+            //The vote ceremony
+            if(f == 2)
+            {
+                Participant p = CloutHouse.SearchParticipant(WinnerID);
+                pictureBoxVote1.Image = imageListPfps.Images[0];
+                pictureBoxVote2.Image = imageListPfps.Images[0];
+                pictureBoxVote3.Image = imageListPfps.Images[0];
+                pictureBoxVote4.Image = imageListPfps.Images[0];
+                pictureBoxVote5.Image = imageListPfps.Images[0];
+                pictureBoxVote6.Image = imageListPfps.Images[0];
+                pictureBoxVote7.Image = imageListPfps.Images[0];
+                pictureBoxVote8.Image = imageListPfps.Images[0];
+                pictureBoxVote9.Image = imageListPfps.Images[0];
+                pictureBoxVote10.Image = imageListPfps.Images[0];
+                pictureBoxVote11.Image = imageListPfps.Images[0];
+                pictureBoxVote12.Image = imageListPfps.Images[0];
+                int vote = p.GetRandomVote(CloutHouse.GetParticipants(), p.ID);
+                pictureBoxVote1.Image = imageListPfps.Images[vote];
+                Participant d = CloutHouse.SearchParticipant(vote);
+                PictureBox pb = (PictureBox)this.Controls.Find($"pictureBoxParticipant{d.ID}", true)[0];
+                pb.Image = imageListPfps.Images[0];
+                FinalVote = d.GetRandomVote(CloutHouse.GetParticipants(), d.ID);
+                pictureBoxVote1.Image = imageListPfps.Images[d.ID];
+                pictureBoxEventOG.Image = imageListPfps.Images[d.ID];
+                labelVotes.Text = $"{d.Name}, has been eliminated from the Clout House, and will now vote for the winner";
+                labelEventDescription.Text = $"{d.Name} picks the winner of the clout house to be...";
+                CloutHouse.RemoveContestant(d.ID);
+            }
+            //The final vote
+            if(f == 3)
+            {
+                Participant? w = null;
+                foreach(Participant p in CloutHouse.GetParticipants())
+                {
+                    if (p.ID != FinalVote)
+                        w = p;
+                }
+                if(w != null)
+                    pictureBoxEventOG.Image = imageListPfps.Images[w.ID];
+                if (w != null)
+                    labelEventDescription.Text = $"{w.Name}, CONGRATULATIONS YOU HAVE WON!";
+                buttonFinale.Enabled = false;
+            }
+            f++;
         }
     }
 }

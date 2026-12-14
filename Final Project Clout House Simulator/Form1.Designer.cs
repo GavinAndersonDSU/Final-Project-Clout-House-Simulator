@@ -83,6 +83,7 @@
             labelAddParticipant = new Label();
             backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             buttonFinish = new Button();
+            buttonFinale = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBoxEventOG).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxEventInt1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxEventInt2).BeginInit();
@@ -189,10 +190,9 @@
             // 
             // labelEventDescription
             // 
-            labelEventDescription.AutoSize = true;
             labelEventDescription.Location = new Point(12, 70);
             labelEventDescription.Name = "labelEventDescription";
-            labelEventDescription.Size = new Size(76, 15);
+            labelEventDescription.Size = new Size(546, 32);
             labelEventDescription.TabIndex = 6;
             labelEventDescription.Text = "Description...";
             // 
@@ -424,10 +424,9 @@
             // 
             // labelVotes
             // 
-            labelVotes.AutoSize = true;
             labelVotes.Location = new Point(12, 265);
             labelVotes.Name = "labelVotes";
-            labelVotes.Size = new Size(44, 15);
+            labelVotes.Size = new Size(546, 15);
             labelVotes.TabIndex = 41;
             labelVotes.Text = "Votes...";
             // 
@@ -541,7 +540,7 @@
             // 
             // buttonNextEvent
             // 
-            buttonNextEvent.Location = new Point(13, 88);
+            buttonNextEvent.Location = new Point(242, 27);
             buttonNextEvent.Name = "buttonNextEvent";
             buttonNextEvent.Size = new Size(75, 23);
             buttonNextEvent.TabIndex = 54;
@@ -551,7 +550,7 @@
             // 
             // buttonNextVote
             // 
-            buttonNextVote.Location = new Point(104, 257);
+            buttonNextVote.Location = new Point(13, 239);
             buttonNextVote.Name = "buttonNextVote";
             buttonNextVote.Size = new Size(75, 23);
             buttonNextVote.TabIndex = 55;
@@ -588,6 +587,7 @@
             // 
             // buttonFinish
             // 
+            buttonFinish.Enabled = false;
             buttonFinish.Location = new Point(155, 189);
             buttonFinish.Name = "buttonFinish";
             buttonFinish.Size = new Size(75, 23);
@@ -596,11 +596,25 @@
             buttonFinish.UseVisualStyleBackColor = true;
             buttonFinish.Click += buttonFinish_Click;
             // 
+            // buttonFinale
+            // 
+            buttonFinale.Enabled = false;
+            buttonFinale.Font = new Font("Segoe UI", 16F);
+            buttonFinale.Location = new Point(254, 165);
+            buttonFinale.Name = "buttonFinale";
+            buttonFinale.RightToLeft = RightToLeft.Yes;
+            buttonFinale.Size = new Size(258, 57);
+            buttonFinale.TabIndex = 61;
+            buttonFinale.Text = "Next Event (For Finale)";
+            buttonFinale.UseVisualStyleBackColor = true;
+            buttonFinale.Click += button2_Click;
+            // 
             // FormCloutHouseSim
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(buttonFinale);
             Controls.Add(buttonFinish);
             Controls.Add(labelAddParticipant);
             Controls.Add(buttonRegister);
@@ -743,5 +757,6 @@
         private Label labelAddParticipant;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private Button buttonFinish;
+        private Button buttonFinale;
     }
 }

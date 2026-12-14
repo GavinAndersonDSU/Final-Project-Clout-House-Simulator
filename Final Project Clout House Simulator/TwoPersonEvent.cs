@@ -46,7 +46,7 @@ namespace Final_Project_Clout_House_Simulator
             }
 
             form.UpdateEventPictures(ParticipantA.ID, ParticipantB.ID, 0, 0, 0);
-            form.UpdateEventDescription($"{ParticipantA.Name} and {ParticipantB.Name} have {Interaction} in {Room}");
+            form.UpdateEventDescription($"{ParticipantA.Name} and {ParticipantB.Name} have {Interaction} ({Room})");
         }
     }
 }

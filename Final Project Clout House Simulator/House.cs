@@ -150,12 +150,14 @@ namespace Final_Project_Clout_House_Simulator
             //group
             if (_daySchedule[0].Trait == 2)
             {
-                int groupSize;
-                if (_participants.Count != 5)
+                int groupSize = 0;
+                if (_participants.Count >= 6)
                     groupSize = random.Next(3, 6);
-                else
-                    groupSize = random.Next(3, 5);
-                if(groupSize == 3)
+                else if (_participants.Count == 5)
+                    groupSize = 4;
+                else if (_participants.Count == 4)
+                    groupSize = 3;
+                if (groupSize == 3)
                 {
                     rand = random.Next(0, _participants.Count);
                     randa = random.Next(0, _participants.Count);
@@ -219,7 +221,7 @@ namespace Final_Project_Clout_House_Simulator
         {
             for(int i = 0; i<10; i++)
             {
-                if(_participants.Count > 4)
+                if(_participants.Count >= 4)
                     rand = random.Next(1, 4);
                 else
                     rand = random.Next(1, 3);
@@ -231,13 +233,13 @@ namespace Final_Project_Clout_House_Simulator
 
                 }
                 //duo event
-                if (rand == 2)
+                else if (rand == 2)
                 {
                     rand = random.Next(0, _twoPersonEvents.Count);
                     _daySchedule.Add(_twoPersonEvents[rand]);
                 }
                 //group event
-                if (rand == 3)
+                else if (rand == 3)
                 {
                     rand = random.Next(0, _groupEvents.Count);
                     _daySchedule.Add(_groupEvents[rand]);
@@ -270,6 +272,11 @@ namespace Final_Project_Clout_House_Simulator
         {
             Participant p = SearchParticipant(id);
             _participants.Remove(p);
+        }
+        //returns the participants
+        public List<Participant> GetParticipants()
+        {
+            return _participants;
         }
         //List of All Events
         //solo

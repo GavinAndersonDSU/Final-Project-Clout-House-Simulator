@@ -80,7 +80,7 @@ namespace Final_Project_Clout_House_Simulator
             //Compares all of the relationships to a vote
             for(int l = 0; l < ParticipantRelationship.Length; l++)
             {
-                if(ParticipantIDs[l] != immuneParticipant)
+                if (ParticipantIDs[l] != immuneParticipant && ParticipantIDs[l] != ID)
                 {
                     rand = random.Next(0, (int)Math.Round(ParticipantRelationship[l]) + 1);
                     if (rand > HighestVotePts)

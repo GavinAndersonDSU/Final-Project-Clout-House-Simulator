@@ -79,17 +79,17 @@ namespace Final_Project_Clout_House_Simulator
             if (_participants.Count == 3)
             {
                 form.UpdateEventPictures(_participants[0].ID, _participants[1].ID, _participants[2].ID, 0, 0);
-                form.UpdateEventDescription($"{_participants[0].Name}, {_participants[1].Name} and {_participants[2].Name} have {Interaction} in {Room}");
+                form.UpdateEventDescription($"{_participants[0].Name}, {_participants[1].Name} and {_participants[2].Name} have {Interaction} ({Room})");
             }
             if (_participants.Count == 4)
             {
                 form.UpdateEventPictures(_participants[0].ID, _participants[1].ID, _participants[2].ID, _participants[3].ID, 0);
-                form.UpdateEventDescription($"{_participants[0].Name}, {_participants[1].Name}, {_participants[2].Name} and {_participants[3].Name} have {Interaction} in {Room}");
+                form.UpdateEventDescription($"{_participants[0].Name}, {_participants[1].Name}, {_participants[2].Name} and {_participants[3].Name} have {Interaction} ({Room})");
             }
             if (_participants.Count == 5)
             {
                 form.UpdateEventPictures(_participants[0].ID, _participants[1].ID, _participants[2].ID, _participants[3].ID, _participants[4].ID);
-                form.UpdateEventDescription($"{_participants[0].Name}, {_participants[1].Name}, {_participants[2].Name}, {_participants[3].Name} and {_participants[4].Name} have {Interaction} in {Room}");
+                form.UpdateEventDescription($"{_participants[0].Name}, {_participants[1].Name}, {_participants[2].Name}, {_participants[3].Name} and {_participants[4].Name} have {Interaction} ({Room})");
             }
         }
     }
